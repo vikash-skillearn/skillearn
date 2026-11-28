@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillEarn — Play, Complete Tasks & Earn Real Rewards</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#0B1120',
+              card: '#111827',
+              emerald: '#10B981',
+              gold: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B1120;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0B1120] text-slate-100 flex justify-center selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Main Mobile-First App Container -->
+  <div class="w-full max-w-lg min-h-screen bg-[#0B1120] border-x border-slate-800/80 flex flex-col relative shadow-2xl shadow-black/90">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-800/90 px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- App Logo & Conversion Info -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-base tracking-tight text-white">Skill<span class="text-emerald-400">Earn</span></span>
+              <span id="modeBadge" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">User</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-none mt-0.5">100 Coins = ₹10.00</p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Wallet Pill + Owner Panel Button -->
+        <div class="flex items-center gap-2">
+          <!-- Wallet Pill -->
+          <button onclick="switchUserTab('refer')" title="View Wallet & Withdraw" class="flex items-center gap-1.5 bg-[#111827] hover:bg-slate-800 border border-amber-500/35 px-2.5 py-1.5 rounded-xl transition active:scale-95">
+            <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-[10px] font-black text-slate-950 shadow-sm">₹</span>
+            <div class="text-left leading-tight">
+              <div class="text-xs font-bold text-amber-400"><span id="headerCoins">0</span> <span class="text-[10px] font-medium text-amber-200/80">Coins</span></div>
+              <div class="text-[10px] font-semibold text-emerald-400">≈ ₹<span id="headerInr">0.00</span></div>
+            </div>
+          </button>
+
+          <!-- Owner Panel Button (PIN Protected) -->
+          <button id="toggleRoleBtn" onclick="handleOwnerButtonClick()" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-[#111827] hover:bg-slate-800 text-slate-200 border border-slate-700 transition active:scale-95">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+            <span id="toggleRoleText">Owner Panel</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-4 pt-3.5 pb-28 space-y-4 overflow-x-hidden">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: USER VIEW                                         -->
+      <!-- ========================================================= -->
+      <div id="userViewContainer" class="space-y-4">
+
+        <!-- Compact User Profile Pill & Sync Status -->
+        <div class="flex items-center justify-between gap-2 bg-[#111827] border border-slate-800/90 rounded-2xl px-3.5 py-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xs font-extrabold text-emerald-400 shrink-0" id="userAvatarInitial">P</div>
+            <div class="truncate">
+              <div class="flex items-center gap-1.5">
+                <span id="displayUserName" class="text-xs font-bold text-white truncate">Player</span>
+                <button onclick="openEditNameModal()" class="text-[10px] font-semibold text-emerald-400 hover:text-emerald-300 underline shrink-0">Edit</button>
+              </div>
+              <p class="text-[10px] text-slate-500 font-mono truncate">ID: <span id="displayUserId">...</span></p>
+            </div>
+          </div>
+          <div id="syncStatusPill" class="shrink-0 flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[10px] font-semibold text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Live Sync</span>
+          </div>
+        </div>
+
+        <!-- TAB 1: EARN TAB -->
+        <section id="earnTabSection" class="space-y-4 animate-pop">
+
+          <!-- Daily Check-In Bonus Card -->
+          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-950/90 via-[#111827] to-[#111827] border border-emerald-500/30 p-4 shadow-lg">
+            <div class="absolute -right-6 -top-6 w-28 h-28 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Daily Streak Reward
+                </div>
+                <h2 class="text-base font-bold text-white">Daily Check-In Bonus</h2>
+                <p class="text-xs text-slate-400">Claim your free <span class="text-amber-400 font-semibold">+25 Coins (₹2.50)</span> every day!</p>
+              </div>
+              <button id="dailyCheckinBtn" onclick="claimDailyBonus()" class="shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/25 transition active:scale-95">
+                Claim +25
+              </button>
+            </div>
+          </div>
+
+          <!-- Adsterra Display Banner Slot #1 (320x50) -->
+          <div class="rounded-2xl border border-slate-800 bg-[#111827]/90 p-2.5 text-center">
+            <div class="flex items-center justify-between text-[10px] text-slate-500 uppercase tracking-wider mb-1.5 px-1">
+              <span>Sponsored</span>
+              <span class="text-emerald-400/80 font-semibold">Verified Partner</span>
+            </div>
+            <div class="rounded-xl bg-[#0B1120] border border-slate-800/90 py-1.5 flex items-center justify-center overflow-hidden min-h-[58px]">
+              <script>
+                atOptions = {
+                  'key' : '8c2dceb016b01544e8cce6d085987de8',
+                  'format' : 'iframe',
+                  'height' : 50,
+                  'width' : 320,
+                  'params' : {}
+                };
+              </script>
+              <script data-cfasync="false" src="https://bicea.org/22/8c2dceb016b01544e8cce6d085987de8"></script>
+            </div>
+          </div>
+
+          <!-- Play & Earn Quiz Card -->
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 shadow-lg space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Play &amp; Earn Quiz</h3>
+                  <p class="text-[11px] text-slate-400">Instant <span class="text-emerald-400 font-semibold">+10 Coins</span> per right answer</p>
+                </div>
+              </div>
+              <span id="quizCategoryPill" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 border border-slate-700">Tech &amp; GK</span>
+            </div>
+
+            <!-- Question Box -->
+            <div class="p-3.5 rounded-xl bg-[#0B1120] border border-slate-800/90 space-y-3">
+              <p id="quizQuestionText" class="text-sm font-semibold text-slate-100 leading-snug">Loading question...</p>
+              <div id="quizOptionsGrid" class="grid grid-cols-1 gap-2"></div>
+              <div id="quizFeedbackBar" class="hidden pt-1 flex items-center justify-between gap-2">
+                <span id="quizFeedbackMsg" class="text-xs font-semibold"></span>
+                <button onclick="nextQuizQuestion()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+                  Next Question →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Micro-Tasks & Gigs Section -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white">Micro-Tasks &amp; Gigs</h3>
+                <p class="text-xs text-slate-400">Complete tasks &amp; submit proof for approval</p>
+              </div>
+              <span id="taskCountBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#111827] border border-slate-800 text-slate-300">0 Tasks</span>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryFilterBar">
+              <button onclick="setTaskCategory('All')" data-cat="All" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition">All</button>
+              <button onclick="setTaskCategory('Social & Video')" data-cat="Social & Video" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-slate-800 hover:border-slate-700 transition">Social &amp; Video</button>
+              <button onclick="setTaskCategory('Gaming & Scrims')" data-cat="Gaming & Scrims" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-slate-800 hover:border-slate-700 transition">Gaming &amp; Scrims</button>
+              <button onclick="setTaskCategory('Mini Freelance')" data-cat="Mini Freelance" class="cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-slate-800 hover:border-slate-700 transition">Mini Freelance</button>
+            </div>
+
+            <!-- Live Tasks Container -->
+            <div id="tasksListContainer" class="space-y-3">
+              <div class="rounded-2xl bg-[#111827] border border-slate-800 p-6 text-center text-xs text-slate-400">
+                Loading live tasks from cloud...
+              </div>
+            </div>
+          </div>
+
+          <!-- Adsterra Display Banner Slot #2 (320x50) -->
+          <div class="rounded-2xl border border-slate-800 bg-[#111827]/90 p-2.5 text-center">
+            <div class="flex items-center justify-between text-[10px] text-slate-500 uppercase tracking-wider mb-1.5 px-1">
+              <span>Sponsored</span>
+              <span class="text-amber-400/80 font-semibold">Partner Offer</span>
+            </div>
+            <div class="rounded-xl bg-[#0B1120] border border-slate-800/90 py-1.5 flex items-center justify-center overflow-hidden min-h-[58px]">
+              <script>
+                atOptions = {
+                  'key' : '8c2dceb016b01544e8cce6d085987de8',
+                  'format' : 'iframe',
+                  'height' : 50,
+                  'width' : 320,
+                  'params' : {}
+                };
+              </script>
+              <script data-cfasync="false" src="https://bicea.org/22/8c2dceb016b01544e8cce6d085987de8"></script>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- TAB 2: REFER & WITHDRAW TAB -->
+        <section id="referTabSection" class="hidden space-y-4 animate-pop">
+
+          <!-- Wallet Balance Card -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#111827] via-[#111827] to-emerald-950/60 border border-slate-800 p-4 shadow-xl">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium text-slate-400">Available Redeemable Balance</p>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-3xl font-extrabold text-white">₹<span id="walletBigInr">0.00</span></span>
+                  <span class="text-xs font-bold text-amber-400 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-md"><span id="walletBigCoins">0</span> Coins</span>
+                </div>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+                </svg>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+              <span>Rate: <strong class="text-slate-200">100 Coins = ₹10</strong></span>
+              <span>Min Payout: <strong class="text-emerald-400">₹<span id="minWithdrawInrLabel">50</span> (<span id="minWithdrawCoinsLabel">500</span> Coins)</strong></span>
+            </div>
+          </div>
+
+          <!-- Refer & Earn Card (Real URL Referral System) -->
+          <div class="rounded-2xl bg-[#111827] border border-amber-500/30 p-4 space-y-3 shadow-lg">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">Real Invite Link</span>
+                <h3 class="text-base font-bold text-white mt-1">Refer &amp; Earn +50 Coins</h3>
+                <p class="text-xs text-slate-400">Share your unique link. When a friend opens it, they get <span class="text-emerald-400 font-semibold">+100 Coins</span> &amp; you earn <span class="text-amber-400 font-semibold">+50 Coins (₹5)</span> automatically!</p>
+              </div>
+              <div class="text-right shrink-0 bg-[#0B1120] border border-slate-800 px-3 py-1.5 rounded-xl">
+                <div class="text-lg font-extrabold text-emerald-400" id="referralCountDisplay">0</div>
+                <div class="text-[10px] text-slate-400 uppercase">Friends</div>
+              </div>
+            </div>
+
+            <!-- Copyable Referral URL -->
+            <div class="flex items-center gap-2 bg-[#0B1120] border border-slate-800 rounded-xl p-1.5 pl-3">
+              <input id="referralLinkInput" type="text" readonly value="Loading..." class="w-full bg-transparent text-xs text-slate-300 font-mono focus:outline-none" />
+              <button onclick="copyReferralLink()" class="shrink-0 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 transition active:scale-95">
+                Copy Link
+              </button>
+            </div>
+          </div>
+
+          <!-- UPI Withdrawal Form -->
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 space-y-3.5 shadow-lg">
+            <div>
+              <h3 class="text-base font-bold text-white">Withdraw via UPI</h3>
+              <p class="text-xs text-slate-400">Direct transfer to GPay, PhonePe, Paytm or BHIM</p>
+            </div>
+
+            <form id="withdrawForm" onsubmit="handleWithdrawSubmit(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+                <input id="withdrawName" type="text" required placeholder="e.g. Vikash Kumar" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">UPI ID</label>
+                  <input id="withdrawUpi" type="text" required placeholder="vikash@ybl" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Amount in ₹ (Min ₹<span id="formMinInr">50</span>)</label>
+                  <input id="withdrawAmount" type="number" min="10" step="10" required placeholder="50" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+                </div>
+              </div>
+              <button id="withdrawSubmitBtn" type="submit" class="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/20 transition active:scale-98">
+                Request UPI Payout
+              </button>
+            </form>
+          </div>
+
+          <!-- Live User Withdrawal Ledger -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Your Withdrawal History</h3>
+              <span class="text-[11px] text-emerald-400 font-medium">Live Status</span>
+            </div>
+            <div id="userWithdrawalsList" class="space-y-2">
+              <p class="text-xs text-slate-500 text-center py-4 bg-[#111827] rounded-xl border border-slate-800">No withdrawal requests yet.</p>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: PIN-PROTECTED OWNER ADMIN PANEL                   -->
+      <!-- ========================================================= -->
+      <div id="ownerViewContainer" class="hidden space-y-5 animate-pop">
+
+        <!-- Owner Header & Connection Status -->
+        <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-[#111827] to-emerald-500/15 border border-amber-500/35 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="firebaseLiveBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              Firebase Live Connected 🟢
+            </span>
+            <button onclick="lockOwnerPanel()" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              Lock &amp; Exit
+            </button>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Owner Revenue &amp; Control</h2>
+            <p class="text-xs text-slate-400">Real-time AdSense revenue, task approvals &amp; UPI payouts</p>
+          </div>
+        </div>
+
+        <!-- Owner Financial Metrics -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 p-3.5">
+            <p class="text-[11px] font-medium text-slate-400">Est. AdSense Revenue</p>
+            <p class="text-xl font-extrabold text-emerald-400 mt-1">₹<span id="ownerAdRevenue">0.00</span></p>
+            <p class="text-[10px] text-slate-500 mt-1"><span id="ownerAdViews">0</span> live ad impressions</p>
+          </div>
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 p-3.5">
+            <p class="text-[11px] font-medium text-slate-400">Sponsored Task Fees</p>
+            <p class="text-xl font-extrabold text-amber-400 mt-1">₹<span id="ownerSponsorFees">0.00</span></p>
+            <p class="text-[10px] text-slate-500 mt-1">Direct sponsor earnings</p>
+          </div>
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 p-3.5">
+            <p class="text-[11px] font-medium text-slate-400">Total UPI Paid Out</p>
+            <p class="text-xl font-extrabold text-rose-400 mt-1">₹<span id="ownerTotalPaid">0.00</span></p>
+            <p class="text-[10px] text-slate-500 mt-1">Completed user payouts</p>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-950 to-[#111827] border border-emerald-500/40 p-3.5">
+            <p class="text-[11px] font-semibold text-emerald-300">Estimated Net Profit</p>
+            <p class="text-xl font-extrabold text-white mt-1">₹<span id="ownerNetProfit">0.00</span></p>
+            <p class="text-[10px] text-emerald-400/80 mt-1">Revenue minus payouts</p>
+          </div>
+        </div>
+
+        <!-- Publish New Sponsored Task Form -->
+        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">Publish New Sponsored Task</h3>
+              <p class="text-[11px] text-slate-400">Goes live immediately for all users</p>
+            </div>
+            <span class="text-xs font-bold text-emerald-400">+New Gig</span>
+          </div>
+
+          <form onsubmit="handleAdminPublishTask(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Task Title</label>
+              <input id="adminTaskTitle" type="text" required placeholder="e.g. Subscribe & Watch Tech Review Video" class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">Category</label>
+                <select id="adminTaskCategory" class="w-full px-2.5 py-2 rounded-xl bg-[#0B1120] border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500">
+                  <option value="Social & Video">Social &amp; Video</option>
+                  <option value="Gaming & Scrims">Gaming &amp; Scrims</option>
+                  <option value="Mini Freelance">Mini Freelance</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">User Coins</label>
+                <input id="adminTaskReward" type="number" min="5" step="5" required placeholder="80" class="w-full px-2.5 py-2 rounded-xl bg-[#0B1120] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">Sponsor Fee ₹</label>
+                <input id="adminTaskSponsorFee" type="number" min="0" step="1" required placeholder="25" class="w-full px-2.5 py-2 rounded-xl bg-[#0B1120] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Task Link URL</label>
+              <input id="adminTaskLink" type="url" required placeholder="https://youtube.com/@yourchannel" class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Instructions for User</label>
+              <input id="adminTaskDesc" type="text" required placeholder="Watch 2 mins, subscribe and submit your YouTube username." class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition active:scale-98">
+              + Publish Task to Cloud
+            </button>
+          </form>
+        </div>
+
+        <!-- Pending Task Proofs Queue -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">Pending Task Proofs</h3>
+              <p class="text-[11px] text-slate-400">Approving adds coins directly to user's Firestore wallet</p>
+            </div>
+            <span id="adminPendingProofBadge" class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400">0 Pending</span>
+          </div>
+          <div id="adminSubmissionsContainer" class="space-y-2.5">
+            <div class="rounded-xl bg-[#111827] border border-slate-800 p-4 text-center text-xs text-slate-400">No task submissions yet.</div>
+          </div>
+        </div>
+
+        <!-- UPI Payout Requests Queue -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-white">UPI Payout Requests</h3>
+              <p class="text-[11px] text-slate-400">Copy UPI ID, pay via your UPI app, then mark Paid</p>
+            </div>
+            <span id="adminPendingPayoutBadge" class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400">0 Pending</span>
+          </div>
+          <div id="adminWithdrawalsContainer" class="space-y-2.5">
+            <div class="rounded-xl bg-[#111827] border border-slate-800 p-4 text-center text-xs text-slate-400">No UPI withdrawal requests yet.</div>
+          </div>
+        </div>
+
+        <!-- Manage Existing Live Tasks (Delete Option) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">Manage Active Tasks</h3>
+            <span class="text-[11px] text-slate-400">Delete old gigs</span>
+          </div>
+          <div id="adminManageTasksContainer" class="space-y-2"></div>
+        </div>
+
+        <!-- Admin Settings: Change PIN & Min Withdrawal -->
+        <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Admin Security &amp; Payout Settings</h3>
+            <p class="text-[11px] text-slate-400">Customize your Owner PIN and minimum withdrawal coins</p>
+          </div>
+          <form onsubmit="handleSaveAdminSettings(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Owner PIN (4+ Digits)</label>
+                <input id="settingOwnerPin" type="text" minlength="4" maxlength="10" required placeholder="2026" class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-slate-800 text-xs text-white font-mono focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Min Withdrawal Coins</label>
+                <input id="settingMinCoins" type="number" min="50" step="50" required placeholder="500" class="w-full px-3 py-2 rounded-xl bg-[#0B1120] border border-slate-800 text-xs text-white font-mono focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-bold text-xs transition">
+              Save Admin Settings
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Bottom App Navigation Bar (User View) -->
+    <nav id="bottomNavBar" class="fixed bottom-0 w-full max-w-lg z-30 bg-[#0B1120]/95 backdrop-blur-md border-t border-slate-800/90 px-4 py-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button id="navEarnBtn" onclick="switchUserTab('earn')" class="flex flex-col items-center justify-center py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+          </svg>
+          <span class="text-xs font-bold">Earn</span>
+        </button>
+
+        <button id="navReferBtn" onclick="switchUserTab('refer')" class="flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-[#111827] border border-transparent transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+          </svg>
+          <span class="text-xs font-bold">Refer &amp; Withdraw</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: TASK PROOF SUBMISSION                            -->
+  <!-- ========================================================= -->
+  <div id="proofModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#111827] border border-slate-700 p-5 shadow-2xl space-y-4 animate-pop">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="modalTaskCategory" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">Category</span>
+          <h3 id="modalTaskTitle" class="text-base font-bold text-white mt-1">Task Title</h3>
+        </div>
+        <button onclick="closeProofModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[#0B1120] border border-slate-800 space-y-2">
+        <p class="text-xs text-slate-300 leading-relaxed" id="modalTaskInstructions">Instructions</p>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-bold text-amber-400">Reward: +<span id="modalTaskReward">0</span> Coins</span>
+          <a id="modalTaskLink" href="#" target="_blank" rel="noopener noreferrer" onclick="incrementGlobalAdViews(1)" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300 underline">
+            Open Task Link ↗
+          </a>
+        </div>
+      </div>
+
+      <form onsubmit="submitTaskProof(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Enter Proof (Username, @Handle, or Screenshot Link)</label>
+          <input id="proofInput" type="text" required placeholder="e.g. @vikash_yt or https://imgur.com/proof" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="closeProofModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition">
+            Cancel
+          </button>
+          <button type="submit" id="proofSubmitBtn" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-slate-950 text-xs font-bold shadow-lg shadow-emerald-500/20 transition">
+            Submit Proof
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: EDIT DISPLAY NAME                                -->
+  <!-- ========================================================= -->
+  <div id="editNameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[#111827] border border-slate-700 p-5 shadow-2xl space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Edit Display Name</h3>
+        <button onclick="closeEditNameModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">✕</button>
+      </div>
+      <form onsubmit="saveUserName(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Your Name (Shown on Proofs &amp; Payouts)</label>
+          <input id="editNameInput" type="text" maxlength="24" required placeholder="e.g. Vikash" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+          Save Name
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: OWNER PANEL PIN UNLOCK MODAL                     -->
+  <!-- ========================================================= -->
+  <div id="ownerPinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xs rounded-2xl bg-[#111827] border border-amber-500/40 p-5 shadow-2xl space-y-4 animate-pop">
+      <div class="text-center space-y-1">
+        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-extrabold text-white">Owner Panel Access</h3>
+        <p class="text-xs text-slate-400">Enter your secret Admin PIN to unlock</p>
+      </div>
+
+      <!-- PIN Input Display -->
+      <div>
+        <input id="pinInputDisplay" type="password" inputmode="numeric" maxlength="10" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-extrabold py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-amber-400 focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <!-- Sleek Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="appendPinDigit('1')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">1</button>
+        <button type="button" onclick="appendPinDigit('2')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">2</button>
+        <button type="button" onclick="appendPinDigit('3')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">3</button>
+        <button type="button" onclick="appendPinDigit('4')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">4</button>
+        <button type="button" onclick="appendPinDigit('5')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">5</button>
+        <button type="button" onclick="appendPinDigit('6')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">6</button>
+        <button type="button" onclick="appendPinDigit('7')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">7</button>
+        <button type="button" onclick="appendPinDigit('8')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">8</button>
+        <button type="button" onclick="appendPinDigit('9')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">9</button>
+        <button type="button" onclick="clearPinInput()" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-bold text-rose-400 active:scale-95">Clear</button>
+        <button type="button" onclick="appendPinDigit('0')" class="py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-sm font-bold text-white active:scale-95">0</button>
+        <button type="button" onclick="verifyOwnerPin()" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-slate-950 active:scale-95">Unlock</button>
+      </div>
+
+      <button type="button" onclick="closeOwnerPinModal()" class="w-full py-2 text-xs font-semibold text-slate-400 hover:text-slate-200">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm px-4 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ========================================================= -->
+  <!-- FIREBASE v10.12.2 MODULAR SDK & LIVE APPLICATION LOGIC    -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Exact Production Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyD7Ay6qHn1yeTQvxZLuYcZvrvdzhO_Ed-o",
+      authDomain: "skillearn-9ba3f.firebaseapp.com",
+      projectId: "skillearn-9ba3f",
+      storageBucket: "skillearn-9ba3f.firebasestorage.app",
+      messagingSenderId: "523626887907",
+      appId: "1:523626887907:web:2c679c6bd7bdfee02fa3d6",
+      measurementId: "G-WMSNBKMYPW"
+    };
+
+    // Initialize Firebase & Firestore
+    let app = null;
+    let db = null;
+    let isFirebaseReady = false;
+
+    try {
+      app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      isFirebaseReady = true;
+    } catch (err) {
+      console.error("Firebase init failed:", err);
+      isFirebaseReady = false;
+    }
+
+    // Quiz Bank
+    const QUIZ_BANK = [
+      {
+        category: 'Tech & AI',
+        question: 'Which company developed the Android mobile operating system before Google acquired it?',
+        options: ['Android Inc.', 'Nokia Corp', 'Symbian Ltd', 'Palm Inc.'],
+        answerIndex: 0
+      },
+      {
+        category: 'Gaming & Esports',
+        question: 'In Battle Royale games like BGMI/PUBG, what does "Erangel" represent?',
+        options: ['A Sniper Rifle', 'The Classic 8x8 km Map', 'A Healing Item', 'A Vehicle Skin'],
+        answerIndex: 1
+      },
+      {
+        category: 'Digital Finance',
+        question: 'What does UPI stand for in India’s instant payment system?',
+        options: ['Universal Payment Index', 'Unified Payments Interface', 'United Pay India', 'User Payment Integration'],
+        answerIndex: 1
+      },
+      {
+        category: 'General Knowledge',
+        question: 'Which planet in our solar system is known as the "Red Planet"?',
+        options: ['Venus', 'Jupiter', 'Mars', 'Saturn'],
+        answerIndex: 2
+      },
+      {
+        category: 'Tech & Web',
+        question: 'What does "HTML" stand for in web development?',
+        options: ['HyperText Markup Language', 'HighTech Machine Learning', 'HyperTransfer Mail Link', 'Home Tool Markup Logic'],
+        answerIndex: 0
+      },
+      {
+        category: 'Gaming & Trivia',
+        question: 'Which video game is famous for blocks, Creepers, and crafting?',
+        options: ['Terraria', 'Roblox', 'Minecraft', 'Fortnite'],
+        answerIndex: 2
+      }
+    ];
+
+    // Starter Tasks (Seeded automatically if Firestore `tasks` collection is empty)
+    const STARTER_TASKS = [
+      {
+        title: 'Subscribe & Watch Tech Unboxing (2 Mins)',
+        category: 'Social & Video',
+        rewardCoins: 80,
+        sponsorFeeInr: 25,
+        link: 'https://www.youtube.com',
+        description: 'Open YouTube, watch for 2 minutes, hit Subscribe and submit your YouTube username as proof.'
+      },
+      {
+        title: 'Join Weekend BGMI Solo Scrims Discord',
+        category: 'Gaming & Scrims',
+        rewardCoins: 120,
+        sponsorFeeInr: 35,
+        link: 'https://discord.com',
+        description: 'Join the partner gaming Discord server, verify in #welcome and submit your Discord tag (e.g. Gamer#1234).'
+      },
+      {
+        title: 'Write a 2-Line Honest App UX Review',
+        category: 'Mini Freelance',
+        rewardCoins: 150,
+        sponsorFeeInr: 40,
+        link: 'https://example.com',
+        description: 'Review the landing page layout and submit a 2-line constructive UX feedback note.'
+      },
+      {
+        title: 'Follow Official Instagram & Like Pinned Reel',
+        category: 'Social & Video',
+        rewardCoins: 60,
+        sponsorFeeInr: 20,
+        link: 'https://www.instagram.com',
+        description: 'Follow the creator page, like the pinned reel and submit your Instagram @username.'
+      }
+    ];
+
+    // Local & Live Runtime State
+    const LOCAL_FALLBACK_KEY = 'skillearn_fallback_v2';
+    let currentUid = getOrCreateUid();
+    let userProfile = {
+      name: 'Player_' + currentUid.slice(-4).toUpperCase(),
+      coins: 100,
+      lastCheckIn: '',
+      completedTaskIds: [],
+      referralsCount: 0
+    };
+    let adminSettings = {
+      pin: '2026',
+      minWithdrawCoins: 500
+    };
+    let globalStats = {
+      adViews: 0,
+      sponsoredRevenueInr: 0,
+      totalPaidInr: 0
+    };
+    let liveTasks = [];
+    let allSubmissions = [];
+    let allWithdrawals = [];
+
+    // UI Control States
+    let isOwnerUnlocked = false;
+    let currentUserTab = 'earn';
+    let selectedCategory = 'All';
+    let quizIndex = 0;
+    let quizAnsweredCurrent = false;
+    let activeProofTaskId = null;
+
+    // Generate or retrieve unique persistent user ID
+    function getOrCreateUid() {
+      let uid = localStorage.getItem('skillearn_uid');
+      if (!uid) {
+        uid = 'usr_' + Math.random().toString(36).substring(2, 8) + Date.now().toString(36).slice(-4);
+        localStorage.setItem('skillearn_uid', uid);
+      }
+      return uid;
+    }
+
+    function coinsToInr(coins) {
+      return (Number(coins || 0) * 0.10).toFixed(2);
+    }
+
+    function formatDate(ts) {
+      if (!ts) return 'Just now';
+      try {
+        const dateObj = ts.toDate ? ts.toDate() : new Date(ts);
+        return dateObj.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' +
+               dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      } catch (e) {
+        return 'Recent';
+      }
+    }
+
+    // Toast Notification
+    window.showToast = function(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
+        warning: 'bg-amber-950/95 border-amber-500/60 text-amber-200',
+        error: 'bg-rose-950/95 border-rose-500/60 text-rose-200',
+        info: 'bg-[#111827]/95 border-slate-700 text-slate-200'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold flex items-center justify-between gap-2 animate-pop ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    };
+
+    // Offline / Fallback State Persistence
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(LOCAL_FALLBACK_KEY, JSON.stringify({
+          userProfile,
+          adminSettings,
+          globalStats,
+          liveTasks,
+          allSubmissions,
+          allWithdrawals
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocalBackup() {
+      try {
+        const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.userProfile) userProfile = { ...userProfile, ...parsed.userProfile };
+        if (parsed.adminSettings) adminSettings = { ...adminSettings, ...parsed.adminSettings };
+        if (parsed.globalStats) globalStats = { ...globalStats, ...parsed.globalStats };
+        if (parsed.liveTasks?.length) liveTasks = parsed.liveTasks;
+        if (parsed.allSubmissions) allSubmissions = parsed.allSubmissions;
+        if (parsed.allWithdrawals) allWithdrawals = parsed.allWithdrawals;
+      } catch (e) {}
+    }
+
+    function setSyncStatus(online) {
+      const pill = document.getElementById('syncStatusPill');
+      const ownerBadge = document.getElementById('firebaseLiveBadge');
+      if (online) {
+        pill.className = 'shrink-0 flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[10px] font-semibold text-emerald-400';
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>Live Sync</span>`;
+        if (ownerBadge) {
+          ownerBadge.textContent = 'Firebase Live Connected 🟢';
+          ownerBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        }
+      } else {
+        pill.className = 'shrink-0 flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-900 border border-amber-500/30 text-[10px] font-semibold text-amber-400';
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Offline Cache</span>`;
+        if (ownerBadge) {
+          ownerBadge.textContent = 'Offline Fallback Mode 🟡';
+          ownerBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+        }
+      }
+    }
+
+    // =========================================================
+    // BOOTSTRAP FIRESTORE & REAL-TIME LISTENERS
+    // =========================================================
+    async function initAppData() {
+      loadLocalBackup();
+      renderAll();
+
+      if (!isFirebaseReady || !db) {
+        setSyncStatus(false);
+        if (liveTasks.length === 0) {
+          liveTasks = STARTER_TASKS.map((t, idx) => ({ id: 'local_' + idx, ...t }));
+        }
+        renderAll();
+        return;
+      }
+
+      try {
+        // 1. Initialize or Fetch User Document & Handle Referral (?ref=...)
+        const userRef = doc(db, 'users', currentUid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          const params = new URLSearchParams(window.location.search);
+          const refUid = params.get('ref');
+          let validReferrer = false;
+
+          if (refUid && refUid !== currentUid) {
+            try {
+              const referrerRef = doc(db, 'users', refUid);
+              const referrerSnap = await getDoc(referrerRef);
+              if (referrerSnap.exists()) {
+                await updateDoc(referrerRef, {
+                  coins: increment(50),
+                  referralsCount: increment(1)
+                });
+                validReferrer = true;
+              }
+            } catch (refErr) {
+              console.warn('Referral credit skipped:', refErr);
+            }
+          }
+
+          const initialUserData = {
+            name: 'Player_' + currentUid.slice(-4).toUpperCase(),
+            coins: 100, // +100 Welcome Bonus
+            lastCheckIn: '',
+            completedTaskIds: [],
+            referralsCount: 0,
+            referredBy: validReferrer ? refUid : null,
+            createdAt: serverTimestamp()
+          };
+          await setDoc(userRef, initialUserData);
+          userProfile = { ...userProfile, ...initialUserData };
+          if (validReferrer) {
+            showToast('🎉 Invite accepted! +100 Welcome Bonus Coins credited!', 'success');
+          } else {
+            showToast('🎁 Welcome! +100 Signup Bonus Coins added!', 'success');
+          }
+        }
+
+        // Real-time User Wallet Listener
+        onSnapshot(userRef, (snap) => {
+          if (snap.exists()) {
+            userProfile = { ...userProfile, ...snap.data() };
+            saveLocalBackup();
+            renderUserWalletAndProfile();
+            renderTasksList();
+          }
+          setSyncStatus(true);
+        }, (err) => {
+          console.error('User snapshot error:', err);
+          setSyncStatus(false);
+        });
+
+        // 2. Ensure `settings/admin` exists & listen in real-time
+        const adminRef = doc(db, 'settings', 'admin');
+        const adminSnap = await getDoc(adminRef);
+        if (!adminSnap.exists()) {
+          await setDoc(adminRef, { pin: '2026', minWithdrawCoins: 500 });
+        }
+        onSnapshot(adminRef, (snap) => {
+          if (snap.exists()) {
+            adminSettings = { ...adminSettings, ...snap.data() };
+            saveLocalBackup();
+            renderAdminSettingsFields();
+            renderUserWalletAndProfile();
+          }
+        });
+
+        // 3. Ensure `stats/global` exists & listen in real-time
+        const statsRef = doc(db, 'stats', 'global');
+        const statsSnap = await getDoc(statsRef);
+        if (!statsSnap.exists()) {
+          await setDoc(statsRef, { adViews: 12, sponsoredRevenueInr: 45, totalPaidInr: 0 });
+        }
+        onSnapshot(statsRef, (snap) => {
+          if (snap.exists()) {
+            globalStats = { ...globalStats, ...snap.data() };
+            saveLocalBackup();
+            renderOwnerDashboard();
+          }
+        });
+
+        // 4. Listen to `tasks` collection & seed starter tasks if empty
+        const tasksCol = collection(db, 'tasks');
+        const initialTasksSnap = await getDocs(tasksCol);
+        if (initialTasksSnap.empty) {
+          for (const taskItem of STARTER_TASKS) {
+            await addDoc(tasksCol, {
+              ...taskItem,
+              createdAt: serverTimestamp()
+            });
+          }
+        }
+        onSnapshot(tasksCol, (querySnap) => {
+          liveTasks = querySnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveLocalBackup();
+          renderTasksList();
+          renderOwnerDashboard();
+        });
+
+        // 5. Listen to `submissions` collection
+        const subsCol = collection(db, 'submissions');
+        onSnapshot(subsCol, (querySnap) => {
+          allSubmissions = querySnap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          saveLocalBackup();
+          renderTasksList();
+          renderOwnerDashboard();
+        });
+
+        // 6. Listen to `withdrawals` collection
+        const withCol = collection(db, 'withdrawals');
+        onSnapshot(withCol, (querySnap) => {
+          allWithdrawals = querySnap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          saveLocalBackup();
+          renderUserWithdrawals();
+          renderOwnerDashboard();
+        });
+
+      } catch (err) {
+        console.error('Firestore connection error:', err);
+        setSyncStatus(false);
+      }
+    }
+
+    // =========================================================
+    // GLOBAL AD VIEWS TRACKER
+    // =========================================================
+    window.incrementGlobalAdViews = async function(count = 1) {
+      globalStats.adViews = (globalStats.adViews || 0) + count;
+      saveLocalBackup();
+      renderOwnerDashboard();
+      if (isFirebaseReady && db) {
+        try {
+          await updateDoc(doc(db, 'stats', 'global'), {
+            adViews: increment(count)
+          });
+        } catch (e) {}
+      }
+    };
+
+    // =========================================================
+    // USER ACTIONS: PROFILE, DAILY BONUS, QUIZ, TASKS, WITHDRAW
+    // =========================================================
+    window.openEditNameModal = function() {
+      document.getElementById('editNameInput').value = userProfile.name || '';
+      const modal = document.getElementById('editNameModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeEditNameModal = function() {
+      const modal = document.getElementById('editNameModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.saveUserName = async function(e) {
+      e.preventDefault();
+      const newName = document.getElementById('editNameInput').value.trim();
+      if (!newName) return;
+      userProfile.name = newName;
+      saveLocalBackup();
+      renderUserWalletAndProfile();
+      closeEditNameModal();
+      if (isFirebaseReady && db) {
+        try {
+          await updateDoc(doc(db, 'users', currentUid), { name: newName });
+          showToast('Display name updated!', 'success');
+        } catch (err) {
+          showToast('Saved locally (offline).', 'warning');
+        }
+      }
+    };
+
+    window.claimDailyBonus = async function() {
+      const todayStr = new Date().toDateString();
+      if (userProfile.lastCheckIn === todayStr) {
+        showToast('You already claimed today’s check-in bonus!', 'warning');
+        return;
+      }
+      userProfile.lastCheckIn = todayStr;
+      userProfile.coins = Number(userProfile.coins || 0) + 25;
+      saveLocalBackup();
+      renderUserWalletAndProfile();
+      incrementGlobalAdViews(1);
+
+      if (isFirebaseReady && db) {
+        try {
+          await updateDoc(doc(db, 'users', currentUid), {
+            coins: increment(25),
+            lastCheckIn: todayStr
+          });
+        } catch (err) {}
+      }
+      showToast('🎉 +25 Coins (₹2.50) added to your wallet!', 'success');
+    };
+
+    function renderQuiz() {
+      const qObj = QUIZ_BANK[quizIndex % QUIZ_BANK.length];
+      document.getElementById('quizCategoryPill').textContent = qObj.category;
+      document.getElementById('quizQuestionText').textContent = qObj.question;
+
+      const optionsGrid = document.getElementById('quizOptionsGrid');
+      optionsGrid.innerHTML = '';
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = quizAnsweredCurrent;
+        btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition flex items-center justify-between ' +
+          (quizAnsweredCurrent
+            ? (idx === qObj.answerIndex
+                ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                : 'bg-slate-900/50 border-slate-800 text-slate-500')
+            : 'bg-[#111827] hover:bg-slate-800 border-slate-800 hover:border-emerald-500/50 text-slate-200 active:scale-99');
+
+        btn.innerHTML = `
+          <span>${String.fromCharCode(65 + idx)}. ${optText}</span>
+          ${quizAnsweredCurrent && idx === qObj.answerIndex ? '<span class="text-[11px] font-bold text-emerald-400">✓ +10 Coins</span>' : ''}
+        `;
+        btn.onclick = () => handleQuizAnswer(idx);
+        optionsGrid.appendChild(btn);
+      });
+
+      const feedbackBar = document.getElementById('quizFeedbackBar');
+      if (quizAnsweredCurrent) {
+        feedbackBar.classList.remove('hidden');
+      } else {
+        feedbackBar.classList.add('hidden');
+      }
+    }
+
+    async function handleQuizAnswer(selectedIdx) {
+      if (quizAnsweredCurrent) return;
+      const qObj = QUIZ_BANK[quizIndex % QUIZ_BANK.length];
+      quizAnsweredCurrent = true;
+      incrementGlobalAdViews(1);
+
+      const feedbackMsg = document.getElementById('quizFeedbackMsg');
+      if (selectedIdx === qObj.answerIndex) {
+        userProfile.coins = Number(userProfile.coins || 0) + 10;
+        saveLocalBackup();
+        renderUserWalletAndProfile();
+        feedbackMsg.textContent = 'Correct! +10 Coins earned!';
+        feedbackMsg.className = 'text-xs font-bold text-emerald-400';
+        showToast('🧠 Correct! +10 Coins credited!', 'success');
+
+        if (isFirebaseReady && db) {
+          try {
+            await updateDoc(doc(db, 'users', currentUid), { coins: increment(10) });
+          } catch (err) {}
+        }
+      } else {
+        feedbackMsg.textContent = `Wrong! Answer: ${qObj.options[qObj.answerIndex]}`;
+        feedbackMsg.className = 'text-xs font-bold text-rose-400';
+        showToast('Oops! Try the next question.', 'error');
+      }
+      renderQuiz();
+    }
+
+    window.nextQuizQuestion = function() {
+      quizIndex = (quizIndex + 1) % QUIZ_BANK.length;
+      quizAnsweredCurrent = false;
+      renderQuiz();
+    };
+
+    window.setTaskCategory = function(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition';
+        } else {
+          btn.className = 'cat-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-slate-800 hover:border-slate-700 transition';
+        }
+      });
+      renderTasksList();
+    };
+
+    function renderTasksList() {
+      const container = document.getElementById('tasksListContainer');
+      const filtered = selectedCategory === 'All'
+        ? liveTasks
+        : liveTasks.filter(t => t.category === selectedCategory);
+
+      document.getElementById('taskCountBadge').textContent = `${filtered.length} Tasks`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 p-6 text-center text-xs text-slate-400">
+            No tasks available in this category right now.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(task => {
+        const userSub = allSubmissions.find(s => s.uid === currentUid && s.taskId === task.id);
+        const isCompleted = (userProfile.completedTaskIds || []).includes(task.id) || (userSub && userSub.status === 'approved');
+
+        let actionHtml = '';
+        if (isCompleted) {
+          actionHtml = `<span class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Completed ✅</span>`;
+        } else if (userSub && userSub.status === 'pending') {
+          actionHtml = `<span class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">In Review ⏳</span>`;
+        } else if (userSub && userSub.status === 'rejected') {
+          actionHtml = `<button onclick="openProofModal('${task.id}')" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 transition">Rejected • Retry</button>`;
+        } else {
+          actionHtml = `
+            <button onclick="openProofModal('${task.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-500/15 transition active:scale-95">
+              Start &amp; Submit
+            </button>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 hover:border-slate-700 p-4 transition space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">${task.category}</span>
+                <h4 class="text-sm font-bold text-white leading-snug">${task.title}</h4>
+              </div>
+              <div class="shrink-0 text-right bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-xl">
+                <div class="text-xs font-extrabold text-amber-400">+${task.rewardCoins}</div>
+                <div class="text-[10px] font-medium text-amber-200/70">₹${coinsToInr(task.rewardCoins)}</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">${task.description}</p>
+            <div class="pt-1.5 flex items-center justify-between gap-2 border-t border-slate-800/80">
+              <a href="${task.link}" target="_blank" rel="noopener noreferrer" onclick="incrementGlobalAdViews(1)" class="text-xs font-semibold text-slate-300 hover:text-emerald-400 transition">
+                Visit Link ↗
+              </a>
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openProofModal = function(taskId) {
+      const task = liveTasks.find(t => t.id === taskId);
+      if (!task) return;
+      activeProofTaskId = taskId;
+      document.getElementById('modalTaskCategory').textContent = task.category;
+      document.getElementById('modalTaskTitle').textContent = task.title;
+      document.getElementById('modalTaskInstructions').textContent = task.description;
+      document.getElementById('modalTaskReward').textContent = task.rewardCoins;
+      document.getElementById('modalTaskLink').href = task.link;
+      document.getElementById('proofInput').value = '';
+
+      const modal = document.getElementById('proofModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      incrementGlobalAdViews(1);
+    };
+
+    window.closeProofModal = function() {
+      const modal = document.getElementById('proofModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeProofTaskId = null;
+    };
+
+    window.submitTaskProof = async function(e) {
+      e.preventDefault();
+      if (!activeProofTaskId) return;
+      const task = liveTasks.find(t => t.id === activeProofTaskId);
+      const proofVal = document.getElementById('proofInput').value.trim();
+      if (!task || !proofVal) return;
+
+      const btn = document.getElementById('proofSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const subPayload = {
+        uid: currentUid,
+        userName: userProfile.name || 'Player',
+        taskId: task.id,
+        taskTitle: task.title,
+        rewardCoins: Number(task.rewardCoins),
+        proof: proofVal,
+        status: 'pending',
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        if (isFirebaseReady && db) {
+          await addDoc(collection(db, 'submissions'), subPayload);
+          await incrementGlobalAdViews(1);
+        } else {
+          allSubmissions.unshift({ id: 'local_sub_' + Date.now(), ...subPayload, createdAt: new Date() });
+          saveLocalBackup();
+        }
+        closeProofModal();
+        renderTasksList();
+        showToast('✅ Proof sent! Owner will review & credit your coins.', 'success');
+      } catch (err) {
+        console.error('Submit proof error:', err);
+        showToast('Error submitting proof. Check connection.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Proof';
+      }
+    };
+
+    window.copyReferralLink = function() {
+      const input = document.getElementById('referralLinkInput');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Invite link copied! Share with friends to earn +50 Coins.', 'success');
+      } catch (err) {
+        showToast('Link: ' + input.value, 'info');
+      }
+    };
+
+    window.handleWithdrawSubmit = async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('withdrawName').value.trim();
+      const upiId = document.getElementById('withdrawUpi').value.trim();
+      const amountInr = Number(document.getElementById('withdrawAmount').value);
+
+      const minCoins = Number(adminSettings.minWithdrawCoins || 500);
+      const minInr = Number(coinsToInr(minCoins));
+
+      if (amountInr < minInr) {
+        showToast(`Minimum withdrawal is ₹${minInr} (${minCoins} Coins).`, 'error');
+        return;
+      }
+
+      const requiredCoins = Math.round(amountInr * 10);
+      if (Number(userProfile.coins || 0) < requiredCoins) {
+        showToast(`Insufficient balance! You need ${requiredCoins} Coins (₹${amountInr}).`, 'error');
+        return;
+      }
+
+      const submitBtn = document.getElementById('withdrawSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing...';
+
+      try {
+        userProfile.coins = Number(userProfile.coins) - requiredCoins;
+        saveLocalBackup();
+        renderUserWalletAndProfile();
+
+        const withdrawalPayload = {
+          uid: currentUid,
+          userName: name || userProfile.name,
+          upiId,
+          coins: requiredCoins,
+          amountInr,
+          status: 'pending',
+          createdAt: serverTimestamp()
+        };
+
+        if (isFirebaseReady && db) {
+          await updateDoc(doc(db, 'users', currentUid), {
+            coins: increment(-requiredCoins)
+          });
+          await addDoc(collection(db, 'withdrawals'), withdrawalPayload);
+        } else {
+          allWithdrawals.unshift({ id: 'local_pay_' + Date.now(), ...withdrawalPayload, createdAt: new Date() });
+          saveLocalBackup();
+          renderUserWithdrawals();
+        }
+
+        document.getElementById('withdrawForm').reset();
+        showToast(`💸 ₹${amountInr} UPI payout request submitted!`, 'success');
+      } catch (err) {
+        console.error('Withdrawal error:', err);
+        showToast('Failed to submit payout request.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request UPI Payout';
+      }
+    };
+
+    function renderUserWithdrawals() {
+      const container = document.getElementById('userWithdrawalsList');
+      const myWithdrawals = allWithdrawals.filter(w => w.uid === currentUid);
+
+      if (myWithdrawals.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-4 bg-[#111827] rounded-xl border border-slate-800">No withdrawal requests yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = myWithdrawals.map(w => {
+        const isPaid = w.status === 'paid';
+        return `
+          <div class="rounded-xl bg-[#111827] border border-slate-800 px-3.5 py-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">₹${w.amountInr}</span>
+                <span class="text-[11px] font-mono text-amber-400">${w.upiId}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${formatDate(w.createdAt)} • ${w.coins} Coins</p>
+            </div>
+            <div>
+              ${isPaid
+                ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">Paid ✅</span>`
+                : `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold">Pending ⏳</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // PIN-PROTECTED OWNER PANEL LOGIC
+    // =========================================================
+    window.handleOwnerButtonClick = function() {
+      if (isOwnerUnlocked) {
+        lockOwnerPanel();
+      } else {
+        document.getElementById('pinInputDisplay').value = '';
+        const modal = document.getElementById('ownerPinModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    };
+
+    window.closeOwnerPinModal = function() {
+      const modal = document.getElementById('ownerPinModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.appendPinDigit = function(digit) {
+      const input = document.getElementById('pinInputDisplay');
+      if (input.value.length < 10) {
+        input.value += digit;
+      }
+    };
+
+    window.clearPinInput = function() {
+      document.getElementById('pinInputDisplay').value = '';
+    };
+
+    window.verifyOwnerPin = function() {
+      const entered = document.getElementById('pinInputDisplay').value.trim();
+      const expected = String(adminSettings.pin || '2026');
+      if (entered === expected) {
+        isOwnerUnlocked = true;
+        closeOwnerPinModal();
+        document.getElementById('userViewContainer').classList.add('hidden');
+        document.getElementById('bottomNavBar').classList.add('hidden');
+        document.getElementById('ownerViewContainer').classList.remove('hidden');
+
+        const badge = document.getElementById('modeBadge');
+        badge.textContent = 'Owner';
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30';
+        document.getElementById('toggleRoleText').textContent = 'User View';
+
+        renderOwnerDashboard();
+        renderAdminSettingsFields();
+        showToast('🔓 Owner Panel unlocked!', 'success');
+      } else {
+        document.getElementById('pinInputDisplay').value = '';
+        showToast('❌ Incorrect PIN! Try again.', 'error');
+      }
+    };
+
+    window.lockOwnerPanel = function() {
+      isOwnerUnlocked = false;
+      document.getElementById('ownerViewContainer').classList.add('hidden');
+      document.getElementById('userViewContainer').classList.remove('hidden');
+      document.getElementById('bottomNavBar').classList.remove('hidden');
+
+      const badge = document.getElementById('modeBadge');
+      badge.textContent = 'User';
+      badge.className = 'text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      document.getElementById('toggleRoleText').textContent = 'Owner Panel';
+    };
+
+    window.handleAdminPublishTask = async function(e) {
+      e.preventDefault();
+      const title = document.getElementById('adminTaskTitle').value.trim();
+      const category = document.getElementById('adminTaskCategory').value;
+      const rewardCoins = Number(document.getElementById('adminTaskReward').value);
+      const sponsorFeeInr = Number(document.getElementById('adminTaskSponsorFee').value);
+      const link = document.getElementById('adminTaskLink').value.trim();
+      const description = document.getElementById('adminTaskDesc').value.trim();
+
+      const taskPayload = {
+        title,
+        category,
+        rewardCoins,
+        sponsorFeeInr,
+        link,
+        description,
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        if (isFirebaseReady && db) {
+          await addDoc(collection(db, 'tasks'), taskPayload);
+          if (sponsorFeeInr > 0) {
+            await updateDoc(doc(db, 'stats', 'global'), {
+              sponsoredRevenueInr: increment(sponsorFeeInr)
+            });
+          }
+        } else {
+          liveTasks.unshift({ id: 'local_t_' + Date.now(), ...taskPayload });
+          globalStats.sponsoredRevenueInr = Number(globalStats.sponsoredRevenueInr || 0) + sponsorFeeInr;
+          saveLocalBackup();
+          renderTasksList();
+          renderOwnerDashboard();
+        }
+        e.target.reset();
+        showToast('✅ New task published live to all users!', 'success');
+      } catch (err) {
+        console.error('Publish task error:', err);
+        showToast('Failed to publish task.', 'error');
+      }
+    };
+
+    window.handleAdminDeleteTask = async function(taskId) {
+      try {
+        if (isFirebaseReady && db) {
+          await deleteDoc(doc(db, 'tasks', taskId));
+        } else {
+          liveTasks = liveTasks.filter(t => t.id !== taskId);
+          saveLocalBackup();
+          renderTasksList();
+          renderOwnerDashboard();
+        }
+        showToast('Task removed from live feed.', 'info');
+      } catch (err) {
+        showToast('Could not delete task.', 'error');
+      }
+    };
+
+    window.handleAdminProofAction = async function(subId, action) {
+      const sub = allSubmissions.find(s => s.id === subId);
+      if (!sub || sub.status !== 'pending') return;
+
+      try {
+        if (isFirebaseReady && db) {
+          await updateDoc(doc(db, 'submissions', subId), { status: action });
+          if (action === 'approved' && sub.uid) {
+            const targetUserRef = doc(db, 'users', sub.uid);
+            const targetUserSnap = await getDoc(targetUserRef);
+            if (targetUserSnap.exists()) {
+              const prevCompleted = targetUserSnap.data().completedTaskIds || [];
+              await updateDoc(targetUserRef, {
+                coins: increment(Number(sub.rewardCoins || 0)),
+                completedTaskIds: [...new Set([...prevCompleted, sub.taskId])]
+              });
+            }
+          }
+        } else {
+          sub.status = action;
+          if (action === 'approved' && sub.uid === currentUid) {
+            userProfile.coins = Number(userProfile.coins || 0) + Number(sub.rewardCoins || 0);
+          }
+          saveLocalBackup();
+          renderAll();
+        }
+
+        if (action === 'approved') {
+          showToast(`✅ Approved! +${sub.rewardCoins} Coins credited to ${sub.userName}.`, 'success');
+        } else {
+          showToast('Submission rejected.', 'warning');
+        }
+      } catch (err) {
+        console.error('Proof action error:', err);
+        showToast('Failed to update submission.', 'error');
+      }
+    };
+
+    window.copyTextDirect = function(text) {
+      const temp = document.createElement('input');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied UPI ID: ${text}`, 'success');
+      } catch (e) {}
+      document.body.removeChild(temp);
+    };
+
+    window.handleAdminMarkPaid = async function(withdrawalId) {
+      const item = allWithdrawals.find(w => w.id === withdrawalId);
+      if (!item || item.status === 'paid') return;
+
+      try {
+        if (isFirebaseReady && db) {
+          await updateDoc(doc(db, 'withdrawals', withdrawalId), { status: 'paid' });
+          await updateDoc(doc(db, 'stats', 'global'), {
+            totalPaidInr: increment(Number(item.amountInr || 0))
+          });
+        } else {
+          item.status = 'paid';
+          globalStats.totalPaidInr = Number(globalStats.totalPaidInr || 0) + Number(item.amountInr || 0);
+          saveLocalBackup();
+          renderAll();
+        }
+        showToast(`✅ Marked ₹${item.amountInr} payout to ${item.upiId} as Paid!`, 'success');
+      } catch (err) {
+        console.error('Mark paid error:', err);
+        showToast('Failed to update payout status.', 'error');
+      }
+    };
+
+    function renderAdminSettingsFields() {
+      document.getElementById('settingOwnerPin').value = adminSettings.pin || '2026';
+      document.getElementById('settingMinCoins').value = adminSettings.minWithdrawCoins || 500;
+    }
+
+    window.handleSaveAdminSettings = async function(e) {
+      e.preventDefault();
+      const newPin = document.getElementById('settingOwnerPin').value.trim();
+      const newMinCoins = Number(document.getElementById('settingMinCoins').value);
+      if (newPin.length < 4 || newMinCoins < 50) return;
+
+      adminSettings.pin = newPin;
+      adminSettings.minWithdrawCoins = newMinCoins;
+      saveLocalBackup();
+      renderUserWalletAndProfile();
+
+      try {
+        if (isFirebaseReady && db) {
+          await setDoc(doc(db, 'settings', 'admin'), {
+            pin: newPin,
+            minWithdrawCoins: newMinCoins
+          }, { merge: true });
+        }
+        showToast('🔐 Admin PIN & payout settings updated!', 'success');
+      } catch (err) {
+        showToast('Saved locally.', 'warning');
+      }
+    };
+
+    function renderOwnerDashboard() {
+      const adViews = Number(globalStats.adViews || 0);
+      const estAdRev = adViews * 0.85; // ~₹0.85 estimated RPM per interactive ad impression
+      const sponsorRev = Number(globalStats.sponsoredRevenueInr || 0);
+      const totalPaid = Number(globalStats.totalPaidInr || 0);
+      const netProfit = Math.max(0, (estAdRev + sponsorRev) - totalPaid);
+
+      document.getElementById('ownerAdRevenue').textContent = estAdRev.toFixed(2);
+      document.getElementById('ownerAdViews').textContent = adViews;
+      document.getElementById('ownerSponsorFees').textContent = sponsorRev.toFixed(2);
+      document.getElementById('ownerTotalPaid').textContent = totalPaid.toFixed(2);
+      document.getElementById('ownerNetProfit').textContent = netProfit.toFixed(2);
+
+      // Render Pending Proofs
+      const subsContainer = document.getElementById('adminSubmissionsContainer');
+      const pendingSubs = allSubmissions.filter(s => s.status === 'pending');
+      document.getElementById('adminPendingProofBadge').textContent = `${pendingSubs.length} Pending`;
+
+      if (allSubmissions.length === 0) {
+        subsContainer.innerHTML = `<div class="rounded-xl bg-[#111827] border border-slate-800 p-4 text-center text-xs text-slate-400">No task submissions yet.</div>`;
+      } else {
+        subsContainer.innerHTML = allSubmissions.slice(0, 20).map(sub => `
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-emerald-400">${sub.userName || 'User'}</span>
+                  <span class="text-[10px] text-slate-500">• ${formatDate(sub.createdAt)}</span>
+                </div>
+                <h4 class="text-xs font-bold text-white mt-0.5">${sub.taskTitle}</h4>
+                <p class="text-[11px] text-slate-400 mt-1">Proof: <span class="text-amber-300 font-mono bg-[#0B1120] px-1.5 py-0.5 rounded border border-slate-800">${sub.proof}</span></p>
+              </div>
+              <span class="shrink-0 text-xs font-bold text-amber-400">+${sub.rewardCoins}</span>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1.5 border-t border-slate-800/80">
+              ${sub.status === 'pending' ? `
+                <button onclick="handleAdminProofAction('${sub.id}', 'rejected')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs font-semibold transition">
+                  Reject
+                </button>
+                <button onclick="handleAdminProofAction('${sub.id}', 'approved')" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">
+                  Approve (+${sub.rewardCoins})
+                </button>
+              ` : `
+                <span class="text-[11px] font-bold uppercase ${sub.status === 'approved' ? 'text-emerald-400' : 'text-rose-400'}">${sub.status}</span>
+              `}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render UPI Payout Requests
+      const withContainer = document.getElementById('adminWithdrawalsContainer');
+      const pendingWith = allWithdrawals.filter(w => w.status === 'pending');
+      document.getElementById('adminPendingPayoutBadge').textContent = `${pendingWith.length} Pending`;
+
+      if (allWithdrawals.length === 0) {
+        withContainer.innerHTML = `<div class="rounded-xl bg-[#111827] border border-slate-800 p-4 text-center text-xs text-slate-400">No UPI withdrawal requests yet.</div>`;
+      } else {
+        withContainer.innerHTML = allWithdrawals.slice(0, 20).map(w => `
+          <div class="rounded-2xl bg-[#111827] border border-slate-800 p-3.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">₹${w.amountInr}</span>
+                <span class="text-xs font-semibold text-slate-300 truncate">• ${w.userName}</span>
+              </div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-xs font-mono text-amber-400 truncate">${w.upiId}</span>
+                <button onclick="copyTextDirect('${w.upiId}')" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Copy</button>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-0.5">${formatDate(w.createdAt)} (${w.coins} Coins)</p>
+            </div>
+            <div class="shrink-0">
+              ${w.status === 'pending' ? `
+                <button onclick="handleAdminMarkPaid('${w.id}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-md transition active:scale-95">
+                  Mark Paid ✅
+                </button>
+              ` : `
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
+                  Paid ✅
+                </span>
+              `}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Manage Existing Tasks
+      const manageTasksEl = document.getElementById('adminManageTasksContainer');
+      manageTasksEl.innerHTML = liveTasks.map(t => `
+        <div class="rounded-xl bg-[#111827] border border-slate-800 px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${t.title}</p>
+            <p class="text-[10px] text-slate-400">${t.category} • +${t.rewardCoins} Coins</p>
+          </div>
+          <button onclick="handleAdminDeleteTask('${t.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-[11px] font-bold">
+            Delete
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // TAB NAVIGATION & UI RENDERING
+    // =========================================================
+    window.switchUserTab = function(tab) {
+      if (isOwnerUnlocked) {
+        lockOwnerPanel();
+      }
+      currentUserTab = tab;
+      const earnSec = document.getElementById('earnTabSection');
+      const referSec = document.getElementById('referTabSection');
+      const navEarn = document.getElementById('navEarnBtn');
+      const navRefer = document.getElementById('navReferBtn');
+
+      if (tab === 'earn') {
+        earnSec.classList.remove('hidden');
+        referSec.classList.add('hidden');
+        navEarn.className = 'flex flex-col items-center justify-center py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition';
+        navRefer.className = 'flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-[#111827] border border-transparent transition';
+      } else {
+        earnSec.classList.add('hidden');
+        referSec.classList.remove('hidden');
+        navRefer.className = 'flex flex-col items-center justify-center py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 transition';
+        navEarn.className = 'flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-[#111827] border border-transparent transition';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function renderUserWalletAndProfile() {
+      const coins = Number(userProfile.coins || 0);
+      const inrStr = coinsToInr(coins);
+
+      document.getElementById('headerCoins').textContent = coins;
+      document.getElementById('headerInr').textContent = inrStr;
+      document.getElementById('walletBigCoins').textContent = coins;
+      document.getElementById('walletBigInr').textContent = inrStr;
+      document.getElementById('referralCountDisplay').textContent = Number(userProfile.referralsCount || 0);
+
+      const uName = userProfile.name || 'Player';
+      document.getElementById('displayUserName').textContent = uName;
+      document.getElementById('userAvatarInitial').textContent = uName.charAt(0).toUpperCase();
+      document.getElementById('displayUserId').textContent = currentUid;
+
+      // Dynamic Referral Link based on current live domain
+      const baseUrl = window.location.origin + window.location.pathname;
+      document.getElementById('referralLinkInput').value = `${baseUrl}?ref=${currentUid}`;
+
+      // Min withdrawal labels
+      const minCoins = Number(adminSettings.minWithdrawCoins || 500);
+      const minInr = Number(coinsToInr(minCoins));
+      document.getElementById('minWithdrawCoinsLabel').textContent = minCoins;
+      document.getElementById('minWithdrawInrLabel').textContent = minInr;
+      document.getElementById('formMinInr').textContent = minInr;
+      document.getElementById('withdrawAmount').min = minInr;
+
+      // Daily check-in state
+      const dailyBtn = document.getElementById('dailyCheckinBtn');
+      const isClaimedToday = userProfile.lastCheckIn === new Date().toDateString();
+      if (isClaimedToday) {
+        dailyBtn.textContent = 'Claimed ✓';
+        dailyBtn.className = 'shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-800 text-emerald-400 border border-emerald-500/30 cursor-default';
+      } else {
+        dailyBtn.textContent = 'Claim +25';
+        dailyBtn.className = 'shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-slate-950 shadow-lg shadow-emerald-500/25 transition active:scale-95';
+      }
+    }
+
+    function renderAll() {
+      renderUserWalletAndProfile();
+      renderQuiz();
+      renderTasksList();
+      renderUserWithdrawals();
+      renderOwnerDashboard();
+    }
+
+    // Start Application
+    initAppData();
+  </script>
+</body>
+</html>
