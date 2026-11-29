@@ -678,7 +678,7 @@
       isFirebaseReady = false;
     }
 
-    // Quiz Bank
+    // Quiz Bank (12 Questions)
     const QUIZ_BANK = [
       {
         category: 'Tech & AI',
@@ -715,42 +715,126 @@
         question: 'Which video game is famous for blocks, Creepers, and crafting?',
         options: ['Terraria', 'Roblox', 'Minecraft', 'Fortnite'],
         answerIndex: 2
+      },
+      {
+        category: 'Tech & AI',
+        question: 'Which protocol keeps website connections encrypted over HTTPS?',
+        options: ['FTP', 'TLS / SSL', 'Telnet', 'SMTP'],
+        answerIndex: 1
+      },
+      {
+        category: 'Tech & AI',
+        question: 'What does "AI" stand for in modern technology?',
+        options: ['Artificial Intelligence', 'Automated Interface', 'Advanced Internet', 'Analog Input'],
+        answerIndex: 0
+      },
+      {
+        category: 'General Knowledge',
+        question: 'Which city is the capital of Rajasthan?',
+        options: ['Udaipur', 'Jodhpur', 'Jaipur', 'Ajmer'],
+        answerIndex: 2
+      },
+      {
+        category: 'General Knowledge',
+        question: 'Which Indian payment system allows instant bank-to-bank transfers using a VPA/ID?',
+        options: ['UPI', 'NEFT Batch Only', 'Cheque Clearing', 'Money Order'],
+        answerIndex: 0
+      },
+      {
+        category: 'Digital Finance',
+        question: 'What should you NEVER share with anyone online to keep your account safe?',
+        options: ['Public Reel Link', 'PIN / OTP / Password', 'Display Name', 'App Theme Choice'],
+        answerIndex: 1
+      },
+      {
+        category: 'Digital Finance',
+        question: 'What can happen if someone uses fake/bot clicks on ad networks?',
+        options: ['Account flag or ban risk', 'Instant 10x payout', 'Zero impact ever', 'Free custom domain'],
+        answerIndex: 0
       }
     ];
 
-    // Starter Tasks (Seeded automatically if Firestore `tasks` collection is empty)
+    // 10 Starter Tasks (Seeded automatically if Firestore `tasks` collection is empty)
     const STARTER_TASKS = [
       {
-        title: 'Subscribe & Watch Tech Unboxing (2 Mins)',
+        title: '1. Daily Check-In & Streak Boost',
         category: 'Social & Video',
-        rewardCoins: 80,
-        sponsorFeeInr: 25,
-        link: 'https://www.youtube.com',
-        description: 'Open YouTube, watch for 2 minutes, hit Subscribe and submit your YouTube username as proof.'
+        rewardCoins: 25,
+        sponsorFeeInr: 10,
+        link: 'https://www.instagram.com',
+        description: 'Claim your daily check-in reward and submit your player name or today’s check-in note.'
       },
       {
-        title: 'Join Weekend BGMI Solo Scrims Discord',
-        category: 'Gaming & Scrims',
-        rewardCoins: 120,
-        sponsorFeeInr: 35,
-        link: 'https://discord.com',
-        description: 'Join the partner gaming Discord server, verify in #welcome and submit your Discord tag (e.g. Gamer#1234).'
-      },
-      {
-        title: 'Write a 2-Line Honest App UX Review',
+        title: '2. Tech & AI Quiz Challenge',
         category: 'Mini Freelance',
-        rewardCoins: 150,
-        sponsorFeeInr: 40,
-        link: 'https://example.com',
-        description: 'Review the landing page layout and submit a 2-line constructive UX feedback note.'
+        rewardCoins: 40,
+        sponsorFeeInr: 15,
+        link: 'https://www.youtube.com',
+        description: 'Answer Tech & AI quiz questions on the Earn tab and submit your score/note as proof.'
       },
       {
-        title: 'Follow Official Instagram & Like Pinned Reel',
+        title: '3. India & General Knowledge Round',
+        category: 'Mini Freelance',
+        rewardCoins: 40,
+        sponsorFeeInr: 15,
+        link: 'https://www.youtube.com',
+        description: 'Solve India & GK quiz questions in Play & Earn Quiz and submit your completed category note.'
+      },
+      {
+        title: '4. Digital & Internet Safety Quiz',
+        category: 'Mini Freelance',
+        rewardCoins: 40,
+        sponsorFeeInr: 15,
+        link: 'https://www.youtube.com',
+        description: 'Complete digital safety quiz questions and submit a 1-line takeaway.'
+      },
+      {
+        title: '5. Player Profile & Live Sync Check',
         category: 'Social & Video',
+        rewardCoins: 30,
+        sponsorFeeInr: 10,
+        link: 'https://www.instagram.com',
+        description: 'Set your display name using Edit, verify Live Sync is active, and submit your player ID.'
+      },
+      {
+        title: '6. Explore Earn & Refer/Withdraw Tabs',
+        category: 'Social & Video',
+        rewardCoins: 30,
+        sponsorFeeInr: 10,
+        link: 'https://www.instagram.com',
+        description: 'Check both Earn and Refer & Withdraw sections and submit the tab name you liked most.'
+      },
+      {
+        title: '7. 3-Day Active Streak Commitment',
+        category: 'Gaming & Scrims',
         rewardCoins: 60,
         sponsorFeeInr: 20,
+        link: 'https://discord.com',
+        description: 'Stay active across sessions and submit your gaming/player handle for streak tracking.'
+      },
+      {
+        title: '8. 5-Question Quiz Sprint',
+        category: 'Gaming & Scrims',
+        rewardCoins: 50,
+        sponsorFeeInr: 20,
+        link: 'https://discord.com',
+        description: 'Attempt at least 5 quiz questions in one sitting and submit your sprint confirmation.'
+      },
+      {
+        title: '9. Share Invite Link With a Friend',
+        category: 'Social & Video',
+        rewardCoins: 50,
+        sponsorFeeInr: 20,
         link: 'https://www.instagram.com',
-        description: 'Follow the creator page, like the pinned reel and submit your Instagram @username.'
+        description: 'Copy your referral invite link from Refer & Withdraw and share it with a real friend.'
+      },
+      {
+        title: '10. Reel Clue & Promo Challenge',
+        category: 'Gaming & Scrims',
+        rewardCoins: 50,
+        sponsorFeeInr: 20,
+        link: 'https://www.instagram.com',
+        description: 'Check the latest Instagram reel/post clue and submit your answer or @handle as proof.'
       }
     ];
 
@@ -981,7 +1065,7 @@
           }
         });
 
-        // 4. Listen to `tasks` collection & seed starter tasks if empty
+        // 4. Listen to `tasks` collection & seed 10 starter tasks if empty
         const tasksCol = collection(db, 'tasks');
         const initialTasksSnap = await getDocs(tasksCol);
         if (initialTasksSnap.empty) {
@@ -1640,7 +1724,7 @@
 
     function renderOwnerDashboard() {
       const adViews = Number(globalStats.adViews || 0);
-      const estAdRev = adViews * 0.85; // ~₹0.85 estimated RPM per interactive ad impression
+      const estAdRev = adViews * 0.85;
       const sponsorRev = Number(globalStats.sponsoredRevenueInr || 0);
       const totalPaid = Number(globalStats.totalPaidInr || 0);
       const netProfit = Math.max(0, (estAdRev + sponsorRev) - totalPaid);
@@ -1651,7 +1735,6 @@
       document.getElementById('ownerTotalPaid').textContent = totalPaid.toFixed(2);
       document.getElementById('ownerNetProfit').textContent = netProfit.toFixed(2);
 
-      // Render Pending Proofs
       const subsContainer = document.getElementById('adminSubmissionsContainer');
       const pendingSubs = allSubmissions.filter(s => s.status === 'pending');
       document.getElementById('adminPendingProofBadge').textContent = `${pendingSubs.length} Pending`;
@@ -1688,7 +1771,6 @@
         `).join('');
       }
 
-      // Render UPI Payout Requests
       const withContainer = document.getElementById('adminWithdrawalsContainer');
       const pendingWith = allWithdrawals.filter(w => w.status === 'pending');
       document.getElementById('adminPendingPayoutBadge').textContent = `${pendingWith.length} Pending`;
@@ -1724,7 +1806,6 @@
         `).join('');
       }
 
-      // Render Manage Existing Tasks
       const manageTasksEl = document.getElementById('adminManageTasksContainer');
       manageTasksEl.innerHTML = liveTasks.map(t => `
         <div class="rounded-xl bg-[#111827] border border-slate-800 px-3 py-2.5 flex items-center justify-between gap-2">
@@ -1781,11 +1862,9 @@
       document.getElementById('userAvatarInitial').textContent = uName.charAt(0).toUpperCase();
       document.getElementById('displayUserId').textContent = currentUid;
 
-      // Dynamic Referral Link based on current live domain
       const baseUrl = window.location.origin + window.location.pathname;
       document.getElementById('referralLinkInput').value = `${baseUrl}?ref=${currentUid}`;
 
-      // Min withdrawal labels
       const minCoins = Number(adminSettings.minWithdrawCoins || 500);
       const minInr = Number(coinsToInr(minCoins));
       document.getElementById('minWithdrawCoinsLabel').textContent = minCoins;
@@ -1793,7 +1872,6 @@
       document.getElementById('formMinInr').textContent = minInr;
       document.getElementById('withdrawAmount').min = minInr;
 
-      // Daily check-in state
       const dailyBtn = document.getElementById('dailyCheckinBtn');
       const isClaimedToday = userProfile.lastCheckIn === new Date().toDateString();
       if (isClaimedToday) {
